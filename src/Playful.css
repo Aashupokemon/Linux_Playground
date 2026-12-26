@@ -1,0 +1,99 @@
+:root {
+  --bg: #141226;
+  --panel: #201c34;
+  --line: #3e3658;
+  --text: #f7f1ff;
+  --muted: #bbb1ce;
+  --accent: #d8ff8c;
+  --soft: #302644;
+  --lavender: #c4a6ff;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f6f2ff;
+  --panel: #fffaff;
+  --line: #ddd2ed;
+  --text: #291c3f;
+  --muted: #645576;
+  --accent: #56368a;
+  --soft: #f0e6fd;
+  --lavender: #654497;
+  color-scheme: light;
+}
+
+.welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 225px;
+  gap: 16px;
+  padding: clamp(22px, 4vw, 52px);
+  border: 1px solid #654e99;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 90% 28%, #5b3c82, transparent 62%), #24203c;
+  color: #fff8ff;
+}
+
+.welcome::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(#a68ece 1px, transparent 1px);
+  background-size: 21px 21px;
+  opacity: .27;
+  content: '';
+}
+
+.welcome h1 { font-weight: 700; }
+.welcome h1 em { color: #d8ff8c; }
+.welcome p:last-child { color: #f0e6ff; margin: 0; font-size: 15px; }
+.hero-art { position: relative; flex: 0 0 min(29%, 230px); display: grid; place-items: center; }
+.penguin {
+  --pixel: clamp(5px, 1vw, 12px);
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(14, var(--pixel));
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 6px 0 #19122e88);
+}
+.penguin span { height: var(--pixel); }
+.penguin [data-pixel='#'] { background: #151124; }
+.penguin [data-pixel='W'] { background: #fff7e7; }
+.penguin [data-pixel='Y'] { background: #ffd375; }
+.hero-shadow { position: absolute; bottom: -9px; width: 65%; height: 14px; border-radius: 50%; background: #190f2f66; }
+.hero-spark { position: absolute; color: #d8ff8c; font-size: 24px; }
+.spark-one { top: -14px; left: 0; }
+.spark-two { right: 0; bottom: 15px; color: #f0c5ff; }
+.stats { margin-top: 16px; }
+.practice-stat { margin-left: auto; }
+.lesson-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.lesson-links a { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--lavender); }
+.panel { border-radius: 17px; }
+.panel h2 { font-weight: 700; font-size: 18px; }
+.explanation, .metaphor p, .caption, .example p, .notes p { font-size: 14px; }
+.practice, .quiz { scroll-margin-top: 16px; }
+.practice { border-color: var(--lavender); }
+.practice-intro, .practice-hint { color: var(--muted); font-size: 14px; }
+.practice-body { padding: 14px 18px; }
+.practice-log { max-height: 240px; overflow: auto; }
+.practice-entry { overflow-wrap: anywhere; padding: 10px 0; border-bottom: 1px solid #30364a; }
+.practice-entry pre { padding: 0; margin: 4px 0 0; min-height: auto; }
+.practice form label { display: block; margin: 12px 0 6px; font-size: 12px; color: #c7cdd3; }
+.practice-input { display: flex; align-items: center; gap: 10px; }
+.practice-input input { flex: 1; min-width: 0; color: #f7f1ff; background: #151925; border-color: #49516a; font: 14px Consolas, monospace; }
+.practice-input .primary { color: #171328; background: #d8ff8c; border-color: #d8ff8c; }
+.practice-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; }
+.practice-hint { margin: 12px 0 0; overflow-wrap: anywhere; }
+.practice-hint code, .practiced-label { color: var(--lavender); }
+.practice-success { margin: 12px 0 0; color: #d8ff8c; }
+
+@media (max-width: 700px) {
+  .welcome { min-height: 165px; }
+  .welcome p:last-child { font-size: 13px; }
+  .hero-art { flex-basis: 72px; }
+  .lesson-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .practice-stat { margin-left: 0; }
+}

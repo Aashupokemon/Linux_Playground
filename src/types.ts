@@ -87,6 +87,7 @@ export type TabMeta = {
 export type ProgressState = {
   scores: Record<string, number>;
   mastered: string[];
+  practiced: string[];
   lastTab?: TabId;
   lastCommandId?: string;
   theme: "dark" | "light";
